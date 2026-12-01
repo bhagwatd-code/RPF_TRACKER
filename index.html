@@ -1570,8 +1570,8 @@ function renderQuarterBar(){
   const mSel = document.getElementById('monthSelect');
   if(mSel._h !== monthHtml){ mSel.innerHTML = monthHtml; mSel._h = monthHtml; }
   mSel.value = state.month;
-  const n = getOwnerScopedData().length;
-  document.getElementById('qbNote').innerHTML = `Showing <b>${quarterLabel_()}</b> only · ${n} ${n===1?'opportunity':'opportunities'} in view`;
+  const total = getQuarterData_().length, shown = getFiltered().length;
+  document.getElementById('qbNote').innerHTML = `Showing <b>${quarterLabel_()}</b> only · ${total} in this quarter` + (shown !== total ? ` · <b>${shown}</b> match your filters` : '');
 }
 window.selectQuarter_ = function(q){
   state.q = q; state.month = '';
@@ -1792,6 +1792,8 @@ function getFiltered(){
 
 // ---------- render: stats / charts ----------
 function render(){
+  { const foSel = document.getElementById('filterOwner');
+    if(foSel && foSel.value !== (state.ownerFilter || '')) foSel.value = state.ownerFilter || ''; }
   renderQuarterBar();
   renderSidebar();
   renderActivityBell();
@@ -2127,6 +2129,34 @@ function renderStalledPanel(){
   ).join('');
 }
 
+// ---------- empty table: say WHY it is empty and offer the way out ----------
+window.jumpToQuarter_ = function(fy, q){
+  state.fy = fy; state.q = q; state.month = ''; saveQuarterState_(); selectedIds.clear(); render();
+};
+window.showAllInQuarter_ = function(){
+  ['searchBox','filterStatus','filterType','filterSector','filterOwner'].forEach(id=>{ document.getElementById(id).value = ''; });
+  state.ownerFilter = null; render();
+};
+function renderEmptyState_(el){
+  const q = getQuarterData_(), label = quarterLabel_();
+  const esc = n => String(n).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  if(q.length){
+    const byOwner = {}; q.forEach(r=>{ const o = r.sa1 || 'Unassigned'; byOwner[o] = (byOwner[o]||0) + 1; });
+    const owners = Object.entries(byOwner).sort((a,b)=>b[1]-a[1]).map(([o,n])=>
+      `<button class="btn btn-ghost" style="padding:3px 9px;" onclick="selectSidebarOwner('${escapeHtml(esc(o))}')">${escapeHtml(o)} (${n})</button>`).join(' ');
+    el.innerHTML = `<h3>Nothing matches these filters in ${escapeHtml(label)}</h3>
+      <p>This quarter has <b>${q.length}</b> opportunit${q.length===1?'y':'ies'}, owned by:<br>${owners}</p>
+      <p><button class="btn btn-primary" onclick="showAllInQuarter_()">Show all ${q.length} in ${escapeHtml(label)}</button></p>`;
+  } else {
+    const per = {};
+    state.data.forEach(r=>{ const iso = recordDateISO_(r); if(!iso) return; const f = fiscalOf_(new Date(iso + 'T00:00:00')); const k = f.fy + '|' + f.q; per[k] = (per[k]||0) + 1; });
+    const others = Object.entries(per).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,n])=>{ const [fy,qq] = k.split('|').map(Number);
+      return `<button class="btn btn-ghost" style="padding:3px 9px;" onclick="jumpToQuarter_(${fy},${qq})">Q${qq} ${fyLabel_(fy)} (${n})</button>`; }).join(' ');
+    el.innerHTML = `<h3>Nothing in ${escapeHtml(label)} yet</h3>
+      <p>No opportunity has a Date Received in this quarter.${others ? '<br>Quarters that do have data: ' + others : ''}</p>`;
+  }
+}
+
 // ---------- render: table ----------
 function renderTable(){
   const rows = getFiltered();
@@ -2135,7 +2165,7 @@ function renderTable(){
   document.querySelectorAll('thead th[data-key]').forEach(th=>{
     th.classList.toggle('sorted', th.dataset.key === state.sortKey);
   });
-  if(rows.length === 0){ tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  if(rows.length === 0){ tbody.innerHTML = ''; renderEmptyState_(empty); empty.style.display = 'block'; return; }
   empty.style.display = 'none';
   tbody.innerHTML = rows.map(r=>{
     const dOpen = daysOpen(r);
