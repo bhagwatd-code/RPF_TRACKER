@@ -168,7 +168,10 @@
   .dup-client{font-weight:700;font-size:13.5px;}
   .dup-meta{font-size:12px;color:var(--muted);margin-top:2px;}
   tbody td{padding:12px 14px;vertical-align:top;font-size:13px;}
-  .td-client{font-weight:600;max-width:220px;}
+  .td-client{font-weight:600;max-width:340px;min-width:220px;}
+  .client-link{color:var(--ink);font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;border-bottom:1px dashed transparent;}
+  .client-link:hover{color:var(--orange-dark);border-bottom-color:var(--orange);}
+  .td-client .meta{margin-top:3px;}
   .td-client .sub{font-weight:400;color:var(--slate);font-size:12px;margin-top:2px;}
   .pot{font-family:var(--mono);font-size:11.5px;color:var(--slate);}
   .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap;}
@@ -188,7 +191,8 @@
   .row-actions{display:flex;gap:4px;justify-content:flex-end;}
   .icon-btn{border:none;background:transparent;color:var(--slate-light);cursor:pointer;padding:5px 7px;border-radius:6px;font-size:13px;}
   .icon-btn:hover{background:var(--line);color:var(--ink);}
-  .remarks-cell{max-width:190px;color:var(--slate);font-size:12.5px;}
+  .remarks-cell{max-width:260px;color:var(--slate);font-size:12.5px;}
+  .remarks-cell .updated-cell{margin-top:4px;}
   .updated-cell{font-size:11px;color:var(--slate-light);white-space:nowrap;}
   .empty{padding:60px 20px;text-align:center;color:var(--slate);}
   .empty h3{font-family:var(--disp);color:var(--ink);margin-bottom:6px;}
@@ -456,19 +460,12 @@
         <thead>
           <tr>
             <th style="width:30px;"><input type="checkbox" id="selectAllCheckbox"/></th>
-            <th data-key="client">Client / Project</th>
-            <th data-key="type">Type</th>
-            <th data-key="sector">Sector</th>
+            <th data-key="client">Opportunity</th>
             <th data-key="owners">Owner(s)</th>
             <th data-key="status">Status</th>
-            <th data-key="estValue">Est. Value</th>
-            <th data-key="tcv">TCV</th>
-            <th data-key="acv">ACV</th>
+            <th data-key="tcv">Value (TCV / ACV)</th>
             <th data-key="submissionDate">Submission</th>
-            <th data-key="daysOpen">Days Open</th>
-            <th>PO</th>
-            <th>Remarks</th>
-            <th>Updated</th>
+            <th>Remarks / Updated</th>
             <th></th>
           </tr>
         </thead>
@@ -1777,7 +1774,7 @@ function getFiltered(){
     let av, bv;
     if(state.sortKey === 'daysOpen'){ av = daysOpen(a) ?? -1; bv = daysOpen(b) ?? -1; }
     else if(state.sortKey === 'estValue'){ av = a.estValue ?? -1; bv = b.estValue ?? -1; }
-    else if(state.sortKey === 'tcv'){ av = a.tcv ?? -1; bv = b.tcv ?? -1; }
+    else if(state.sortKey === 'tcv'){ av = Number(rowValue_(a) ?? -1); bv = Number(rowValue_(b) ?? -1); }
     else if(state.sortKey === 'acv'){ av = a.acv ?? -1; bv = b.acv ?? -1; }
     else if(state.sortKey === '_seq'){ av = Number(a._seq) || 0; bv = Number(b._seq) || 0; }
     else if(state.sortKey === 'submissionDate'){ av = parseDateFlexible(a.submissionDate) || '0000'; bv = parseDateFlexible(b.submissionDate) || '0000'; }
@@ -2157,6 +2154,11 @@ function renderEmptyState_(el){
   }
 }
 
+// The single "value" shown for a row: won value if it's Won, otherwise TCV, falling back to the Est. Value.
+function rowValue_(r){
+  const v = r.status === 'Won' ? (r.wonValue ?? r.tcv ?? r.estValue) : (r.tcv ?? r.estValue);
+  return (v === '' || v === undefined) ? null : v;
+}
 // ---------- render: table ----------
 function renderTable(){
   const rows = getFiltered();
@@ -2172,28 +2174,22 @@ function renderTable(){
     const nd = nearestDeadlineDays(r);
     const urgencyClass = nd !== null && nd <= 3 ? 'urgent-r' : (nd !== null && nd <= 7 ? 'soon-r' : '');
     const stalled = stalledInfo(r);
+    const editable = canEditRecord(r);
+    const primaryValue = rowValue_(r);
+    const tags = getTags_(r);
     return `
     <tr class="${urgencyClass}">
       <td><input type="checkbox" class="row-select-checkbox" data-id="${r.id}" ${selectedIds.has(r.id) ? 'checked' : ''} onchange="toggleRowSelect_('${r.id}', this.checked)"/></td>
-      <td class="td-client">${escapeHtml(r.client)}<div class="sub">${escapeHtml(r.requirement||'')}${r.potId ? ' · <span class="pot">'+escapeHtml(r.potId)+'</span>' : ''}</div>${getTags_(r).length ? `<div style="margin-top:4px;">${getTags_(r).map(t=>{const s=tagStyle_(t);return `<span style="font-size:9.5px;font-weight:700;background:${s.bg};color:${s.fg};padding:2px 7px;border-radius:20px;margin-right:4px;">${escapeHtml(t)}</span>`;}).join('')}</div>` : ''}</td>
-      <td><span class="type-tag">${escapeHtml(r.type||'—')}</span></td>
-      <td><span class="type-tag">${escapeHtml(r.sector||'—')}</span></td>
+      <td class="td-client"><a href="#" class="client-link" onclick="editRow('${r.id}');return false;" title="${editable ? 'Click to open and edit' : 'Only ' + escapeHtml(r.sa1||'the assigned owner') + ' or ' + escapeHtml(MANAGER_NAME) + ' can edit this'}">${escapeHtml(r.client)}</a>${editable ? '' : ' <span title="Read-only for you">🔒</span>'}<div class="sub">${escapeHtml(r.requirement||'')}${r.potId ? ' · <span class="pot">'+escapeHtml(r.potId)+'</span>' : ''}</div><div class="meta"><span class="type-tag">${escapeHtml(r.type||'—')}</span> <span class="type-tag">· ${escapeHtml(r.sector||'—')}</span></div>${tags.length ? `<div style="margin-top:4px;">${tags.map(t=>{const s=tagStyle_(t);return `<span style="font-size:9.5px;font-weight:700;background:${s.bg};color:${s.fg};padding:2px 7px;border-radius:20px;margin-right:4px;">${escapeHtml(t)}</span>`;}).join('')}</div>` : ''}</td>
       <td class="owners">${escapeHtml(r.sa1||'—')}${r.sa2 ? '<div class="sa2">+ '+escapeHtml(r.sa2)+'</div>' : ''}${r.supportPartner ? '<div class="sa2">Support: '+escapeHtml(r.supportPartner)+'</div>' : ''}</td>
       <td><span class="badge ${statusClass(r.status||'Not Started')}">${escapeHtml(r.status||'Not Started')}</span>${stalled ? `<div class="stalled-tag" title="${escapeHtml(stalled.reason)}">⚠ Stalled</div>` : ''}</td>
-      <td class="money">${fmtMoney(r.status==='Won' ? (r.wonValue ?? r.estValue) : r.estValue)}</td>
-      <td class="money">${fmtMoney(r.tcv)}</td>
-      <td class="money">${fmtMoney(r.acv)}</td>
-      <td class="days">${fmtDate(parseDateFlexible(r.submissionDate))}</td>
-      <td class="days">${dOpen !== null ? dOpen + ' d' : '—'}</td>
-      <td>${(r.poFileUrl && canEditRecord(r)) ? `<a href="${r.poFileUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;padding:5px 11px;font-size:11.5px;white-space:nowrap;" title="${escapeHtml(r.poFileName||'PO document')}">⬇ PO</a>` : '<span style="color:var(--slate-light);font-size:12px;">—</span>'}</td>
-      <td class="remarks-cell">${escapeHtml(r.remarks||'')}</td>
-      <td class="updated-cell">${r.updatedBy ? escapeHtml(r.updatedBy)+'<br>'+timeAgo(r.updatedAt) : '—'}</td>
+      <td><div class="money">${fmtMoney(primaryValue)}</div>${r.acv ? `<div class="sub" title="Annual contract value">ACV ${fmtMoney(r.acv)}</div>` : ''}${(r.status==='Won' && r.tcv && r.wonValue!=null && r.wonValue!=='' && Number(r.wonValue)!==Number(r.tcv)) ? `<div class="sub">TCV ${fmtMoney(r.tcv)}</div>` : ''}</td>
+      <td><div class="days">${fmtDate(parseDateFlexible(r.submissionDate))}</div>${dOpen !== null ? `<div class="sub">${dOpen} d open</div>` : ''}</td>
+      <td class="remarks-cell">${escapeHtml(r.remarks||'')}${r.updatedBy ? `<div class="updated-cell">${escapeHtml(r.updatedBy)} · ${timeAgo(r.updatedAt)}</div>` : ''}</td>
       <td>
         <div class="row-actions">
-          ${canEditRecord(r) ? `
-          <button class="icon-btn" onclick="editRow('${r.id}')" title="Edit">✎</button>
-          <button class="icon-btn" onclick="deleteRow('${r.id}')" title="Delete">✕</button>
-          ` : `<span class="icon-btn" style="cursor:default;" title="Only ${escapeHtml(r.sa1||'the assigned owner')} or ${escapeHtml(MANAGER_NAME)} can edit this">🔒</span>`}
+          ${(r.poFileUrl && editable) ? `<a href="${r.poFileUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;padding:4px 10px;font-size:11px;white-space:nowrap;" title="${escapeHtml(r.poFileName||'PO document')}">⬇ PO</a>` : ''}
+          ${editable ? `<button class="icon-btn" onclick="deleteRow('${r.id}')" title="Delete">✕</button>` : ''}
         </div>
       </td>
     </tr>`;
