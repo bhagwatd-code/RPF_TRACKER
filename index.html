@@ -656,7 +656,7 @@
       </div>
 
       <div class="field full" id="f_partners_wrap" style="border-top:1px solid var(--line);padding-top:14px;">
-        <label>Partners <span style="font-weight:400;color:var(--slate-light);">— if this deal goes through one or more partners, add each with its own amount</span></label>
+        <label>Partners <span style="font-weight:400;color:var(--slate-light);">— if this deal goes through one or more partners, add each with the TCV quoted to it (ACV is worked out from the contract period)</span></label>
         <div id="f_partners_list"></div>
         <button type="button" class="btn btn-ghost" id="f_partner_add_btn" style="padding:6px 12px;font-size:12.5px;">+ Add partner</button>
         <div class="partners-summary" id="f_partners_summary"></div>
@@ -2208,7 +2208,7 @@ function renderTable(){
     return `
     <tr class="${urgencyClass}">
       <td><input type="checkbox" class="row-select-checkbox" data-id="${r.id}" ${selectedIds.has(r.id) ? 'checked' : ''} onchange="toggleRowSelect_('${r.id}', this.checked)"/></td>
-      <td class="td-client"><a href="#" class="client-link" onclick="editRow('${r.id}');return false;" title="${editable ? 'Click to open and edit' : 'Only ' + escapeHtml(r.sa1||'the assigned owner') + ' or ' + escapeHtml(MANAGER_NAME) + ' can edit this'}">${escapeHtml(r.client)}</a>${editable ? '' : ' <span title="Read-only for you">🔒</span>'}<div class="sub">${escapeHtml(r.requirement||'')}${r.potId ? ' · <span class="pot">'+escapeHtml(r.potId)+'</span>' : ''}</div><div class="meta"><span class="type-tag">${escapeHtml(r.type||'—')}</span> <span class="type-tag">· ${escapeHtml(r.sector||'—')}</span></div>${partnersText_(r,true) ? `<div class="sub" style="margin-top:3px;" title="Partners and the amount quoted to each">🤝 ${escapeHtml(partnersText_(r,true))}</div>` : ''}${tags.length ? `<div style="margin-top:4px;">${tags.map(t=>{const s=tagStyle_(t);return `<span style="font-size:9.5px;font-weight:700;background:${s.bg};color:${s.fg};padding:2px 7px;border-radius:20px;margin-right:4px;">${escapeHtml(t)}</span>`;}).join('')}</div>` : ''}</td>
+      <td class="td-client"><a href="#" class="client-link" onclick="editRow('${r.id}');return false;" title="${editable ? 'Click to open and edit' : 'Only ' + escapeHtml(r.sa1||'the assigned owner') + ' or ' + escapeHtml(MANAGER_NAME) + ' can edit this'}">${escapeHtml(r.client)}</a>${editable ? '' : ' <span title="Read-only for you">🔒</span>'}<div class="sub">${escapeHtml(r.requirement||'')}${r.potId ? ' · <span class="pot">'+escapeHtml(r.potId)+'</span>' : ''}</div><div class="meta"><span class="type-tag">${escapeHtml(r.type||'—')}</span> <span class="type-tag">· ${escapeHtml(r.sector||'—')}</span></div>${partnersText_(r,true) ? `<div class="sub" style="margin-top:3px;" title="Partners and the TCV quoted to each">🤝 ${escapeHtml(partnersText_(r,true))}</div>` : ''}${tags.length ? `<div style="margin-top:4px;">${tags.map(t=>{const s=tagStyle_(t);return `<span style="font-size:9.5px;font-weight:700;background:${s.bg};color:${s.fg};padding:2px 7px;border-radius:20px;margin-right:4px;">${escapeHtml(t)}</span>`;}).join('')}</div>` : ''}</td>
       <td class="owners">${escapeHtml(r.sa1||'—')}${r.sa2 ? '<div class="sa2">+ '+escapeHtml(r.sa2)+'</div>' : ''}${r.supportPartner ? '<div class="sa2">Support: '+escapeHtml(r.supportPartner)+'</div>' : ''}</td>
       <td><span class="badge ${statusClass(r.status||'Not Started')}">${escapeHtml(r.status||'Not Started')}</span>${stalled ? `<div class="stalled-tag" title="${escapeHtml(stalled.reason)}">⚠ Stalled</div>` : ''}</td>
       <td><div class="money">${fmtMoney(primaryValue)}</div>${r.acv ? `<div class="sub" title="Annual contract value">ACV ${fmtMoney(r.acv)}</div>` : ''}${(r.status==='Won' && r.tcv && r.wonValue!=null && r.wonValue!=='' && Number(r.wonValue)!==Number(r.tcv)) ? `<div class="sub">TCV ${fmtMoney(r.tcv)}</div>` : ''}</td>
@@ -2240,7 +2240,7 @@ function renderBoard(){
         <div class="board-card" draggable="${editable}" ondragstart="onCardDragStart(event,'${r.id}')" ondragend="onCardDragEnd(this)" onclick="editRow('${r.id}')" style="${editable ? '' : 'cursor:default;'}">
           <div class="bc-client">${escapeHtml(r.client)}${stalled ? `<span class="stalled-tag" style="margin-left:6px;" title="${escapeHtml(stalled.reason)}">⚠ Stalled</span>` : ''}${!editable ? `<span style="margin-left:6px;" title="Only ${escapeHtml(r.sa1||'the assigned owner')} or ${escapeHtml(MANAGER_NAME)} can edit this">🔒</span>` : ''}</div>
           <div class="bc-req">${escapeHtml(r.requirement||'')}</div>
-          ${partnersText_(r,true) ? `<div class="bc-req" title="Partners and the amount quoted to each">🤝 ${escapeHtml(partnersText_(r,true))}</div>` : ''}
+          ${partnersText_(r,true) ? `<div class="bc-req" title="Partners and the TCV quoted to each">🤝 ${escapeHtml(partnersText_(r,true))}</div>` : ''}
           <div class="bc-meta"><span class="bc-owner">${escapeHtml(r.sa1||'Unassigned')}</span><span>${escapeHtml(r.type||'')}</span></div>
           <div class="bc-value">${fmtMoney(r.status==='Won' ? (r.wonValue ?? r.estValue) : r.estValue)}</div>
           ${(r.poFileUrl && canEditRecord(r)) ? `<a href="${r.poFileUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="btn btn-primary" style="display:inline-block;margin-top:6px;text-decoration:none;padding:5px 11px;font-size:11px;" title="${escapeHtml(r.poFileName||'PO document')}">⬇ Download PO</a>` : ''}
@@ -2328,7 +2328,7 @@ function partnerRowHtml_(p){
   p = p || {};
   return `<div class="partner-row">
     <input class="pt-name" type="text" list="partnerNameList" placeholder="Partner name" maxlength="80" value="${escapeHtml(p.name||'')}"/>
-    <input class="pt-amt" type="number" min="0" placeholder="Amount quoted (INR)" value="${p.amount ?? ''}"/>
+    <input class="pt-amt" type="number" min="0" placeholder="TCV quoted (INR)" title="Total contract value quoted to this partner for the whole contract period" value="${p.amount ?? ''}"/>
     <span class="pt-acv"></span>
     <button type="button" class="icon-btn pt-del" title="Remove this partner">✕</button>
   </div>`;
@@ -2363,8 +2363,8 @@ function updatePartnersSummary_(){
   if(!amounts.length){ el.innerHTML = ''; return; }
   const total = amounts.reduce((a,b)=>a+b,0), max = Math.max(...amounts);
   el.innerHTML = amounts.length === 1
-    ? `<span>Quoted: <b>${fmtMoney(max)}</b></span><button type="button" class="btn btn-ghost" onclick="applyPartnerTcv_('max')">Use as TCV</button>`
-    : `<span>${amounts.length} quotes · total <b>${fmtMoney(total)}</b> · highest <b>${fmtMoney(max)}</b></span>
+    ? `<span>TCV quoted: <b>${fmtMoney(max)}</b></span><button type="button" class="btn btn-ghost" onclick="applyPartnerTcv_('max')">Use as TCV</button>`
+    : `<span>${amounts.length} TCV quotes · total <b>${fmtMoney(total)}</b> · highest <b>${fmtMoney(max)}</b></span>
        <button type="button" class="btn btn-ghost" onclick="applyPartnerTcv_('sum')">Use total as TCV</button>
        <button type="button" class="btn btn-ghost" onclick="applyPartnerTcv_('max')">Use highest as TCV</button>`;
 }
@@ -2550,7 +2550,7 @@ document.getElementById('exportOnePagerBtn').addEventListener('click', ()=>{
       <tr><td>Sector</td><td>${escapeHtml(rec.sector||'')}</td></tr>
       <tr><td>Presales Owner</td><td>${escapeHtml(rec.sa1||'')}</td></tr>
       <tr><td>Sales</td><td>${escapeHtml(rec.sa2||'')}</td></tr>
-      <tr><td>Partners (amount quoted)</td><td>${escapeHtml(partnersText_(rec,true) || '—')}</td></tr>
+      <tr><td>Partners (TCV quoted)</td><td>${escapeHtml(partnersText_(rec,true) || '—')}</td></tr>
       <tr><td>Est. Value</td><td>${fmtMoney(rec.estValue)}</td></tr>
       <tr><td>TCV</td><td>${fmtMoney(rec.tcv)}</td></tr>
       <tr><td>ACV</td><td>${fmtMoney(rec.acv)}</td></tr>
