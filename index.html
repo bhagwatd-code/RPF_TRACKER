@@ -968,17 +968,29 @@ function fmtDate(iso){
   if(isNaN(d)) return "—";
   return d.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
 }
+function isOpenStatus_(st){ return st === 'Not Started' || st === 'In Progress'; }
 function daysOpen(rec){
   const start = parseDateFlexible(rec.dateReceived);
   if(!start) return null;
   const startD = new Date(start + 'T00:00:00');
   let end;
-  if(CLOSED_STATUSES.includes(rec.status) && rec.submissionDate){
+  if(isOpenStatus_(rec.status)){
+    end = new Date();
+  } else {
+    // Submitted / Won / Lost / No-Bid etc.: frozen at submission date
     const sub = parseDateFlexible(rec.submissionDate);
-    end = sub ? new Date(sub + 'T00:00:00') : new Date();
-  } else { end = new Date(); }
+    if(!sub) return null;
+    end = new Date(sub + 'T00:00:00');
+  }
   const diff = Math.round((end - startD) / 86400000);
   return diff >= 0 ? diff : null;
+}
+function daysLabel_(rec, d){
+  if(d === null) return '';
+  if(isOpenStatus_(rec.status)) return d + ' d open';
+  if(rec.status === 'Submitted') return 'Submitted in ' + d + ' d';
+  if(rec.status === 'Declined/No-Bid') return 'Closed · ' + d + ' d';
+  return 'Closed · ' + d + ' d to submit';
 }
 function daysUntil(iso){
   if(!iso) return null;
@@ -2212,7 +2224,7 @@ function renderTable(){
       <td class="owners">${escapeHtml(r.sa1||'—')}${r.sa2 ? '<div class="sa2">+ '+escapeHtml(r.sa2)+'</div>' : ''}${r.supportPartner ? '<div class="sa2">Support: '+escapeHtml(r.supportPartner)+'</div>' : ''}</td>
       <td><span class="badge ${statusClass(r.status||'Not Started')}">${escapeHtml(r.status||'Not Started')}</span>${stalled ? `<div class="stalled-tag" title="${escapeHtml(stalled.reason)}">⚠ Stalled</div>` : ''}</td>
       <td><div class="money">${fmtMoney(primaryValue)}</div>${r.acv ? `<div class="sub" title="Annual contract value">ACV ${fmtMoney(r.acv)}</div>` : ''}${(r.status==='Won' && r.tcv && r.wonValue!=null && r.wonValue!=='' && Number(r.wonValue)!==Number(r.tcv)) ? `<div class="sub">TCV ${fmtMoney(r.tcv)}</div>` : ''}</td>
-      <td><div class="days">${fmtDate(parseDateFlexible(r.submissionDate))}</div>${dOpen !== null ? `<div class="sub">${dOpen} d open</div>` : ''}</td>
+      <td><div class="days">${fmtDate(parseDateFlexible(r.submissionDate))}</div>${dOpen !== null ? `<div class="sub">${escapeHtml(daysLabel_(r, dOpen))}</div>` : ''}</td>
       <td class="remarks-cell">${escapeHtml(r.remarks||'')}${r.updatedBy ? `<div class="updated-cell">${escapeHtml(r.updatedBy)} · ${timeAgo(r.updatedAt)}</div>` : ''}</td>
       <td>
         <div class="row-actions">
