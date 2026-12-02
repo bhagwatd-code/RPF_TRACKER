@@ -975,7 +975,7 @@ function daysOpen(rec){
   const startD = new Date(start + 'T00:00:00');
   let end;
   if(isOpenStatus_(rec.status)){
-    end = new Date();
+    end = new Date(); end.setHours(0,0,0,0);   // today at midnight, so time of day never adds a day
   } else {
     // Submitted / Won / Lost / No-Bid etc.: frozen at submission date
     const sub = parseDateFlexible(rec.submissionDate);
