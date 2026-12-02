@@ -1919,14 +1919,26 @@ document.addEventListener('click', (e)=>{
   }
 });
 
+// People who have left the organisation: shown in the sidebar up to (and including) their last quarter,
+// hidden from the next quarter onwards. "All time" always shows them, so their history stays reachable.
+const LEFT_OWNERS_ = { 'Vinayak Amrutkar': { fy: 2026, q: 2 }, 'Pooja Kale': { fy: 2026, q: 2 } };
+function ownerActiveInPeriod_(name){
+  const l = LEFT_OWNERS_[name];
+  if(!l || state.q === 0) return true;
+  return (state.fy * 4 + state.q) <= (l.fy * 4 + l.q);
+}
 function renderSidebar(){
+  if(state.ownerFilter && !ownerActiveInPeriod_(state.ownerFilter)){
+    state.ownerFilter = null;
+    const fo = document.getElementById('filterOwner'); if(fo) fo.value = '';
+  }
   const heading = document.getElementById('scopeHeading');
   if(heading) heading.textContent = (state.ownerFilter ? state.ownerFilter + "'s Opportunities" : 'All Opportunities') + ' · ' + quarterLabel_();
   const el = document.getElementById('sidebar');
   const counts = {};
   const qd = getQuarterData_();
   OWNERS.forEach(o=>{ counts[o] = qd.filter(r=>r.sa1===o || r.sa2===o || r.supportPartner===o).length; });
-  const teamMembers = OWNERS.filter(o=>o!==MANAGER_NAME);
+  const teamMembers = OWNERS.filter(o=>o!==MANAGER_NAME && ownerActiveInPeriod_(o));
   el.innerHTML = `
     <div class="sidebar-label">Overview</div>
     <button class="sidebar-item ${(!state.ownerFilter && !state.learningMode) ? 'active' : ''}" onclick="selectSidebarOwner(null)">
