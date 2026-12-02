@@ -6,7 +6,7 @@
 <title>SWARAJ Lakshya — Unified RFP Tracker for Presales</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --orange: #E87722;
@@ -30,7 +30,7 @@
     --blue-bg: #E9F1F8;
     --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
     --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --disp: 'Fraunces', Georgia, serif;
+    --disp: 'Plus Jakarta Sans','Inter',ui-sans-serif,system-ui,sans-serif;
     --glass-bg: rgba(255,255,255,0.55);
     --glass-bg-strong: rgba(255,255,255,0.72);
     --glass-border: rgba(255,255,255,0.6);
@@ -394,6 +394,90 @@
   .btn-primary{box-shadow:0 3px 10px rgba(29,111,232,.28);}
   .panel{border-radius:16px;}
   .table-wrap{border-radius:16px;}
+
+  /* ================= DESIGN PASS 2 ================= */
+  .ico{width:1.05em;height:1.05em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em;flex-shrink:0;}
+  .sidebar-item .si-icon .ico{width:17px;height:17px;vertical-align:middle;}
+  .icon-btn .ico{width:14px;height:14px;}
+  .brand h1,.panel h3,.stat .value{font-weight:700;}
+  .panel h3 .ico{width:15px;height:15px;color:var(--red);margin-right:2px;}
+  .panel h3:has(+ #leaderboardPanel) .ico{color:var(--amber);}
+  /* status badges: dot + colour */
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;}
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .badge-InProgress::before{animation:pulseDot 1.8s ease-in-out infinite;}
+  @keyframes pulseDot{50%{opacity:.35;transform:scale(.8);}}
+  /* domain chips */
+  .dchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+  .dchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.02em;}
+  .dchip .ico{width:11px;height:11px;}
+  .dchip.cloud{background:#E4EFFE;color:#1553B3;}.dchip.ai{background:#DDF4F3;color:#0B7F7F;}.dchip.sec{background:#ECE9FB;color:#5446C2;}
+  /* deadline cards */
+  .dl-card{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:9px 12px;margin-bottom:8px;border-radius:11px;background:var(--glass-bg-strong);border:1px solid var(--line);border-left:4px solid var(--c);}
+  .dl-card.dl-red{--c:#D64550}.dl-card.dl-amber{--c:#D98A0B}.dl-card.dl-blue{--c:#1D6FE8}
+  .dl-main{display:flex;flex-direction:column;min-width:0;}
+  .dl-card .dl-client{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dl-req{font-size:11px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dl-chip{flex-shrink:0;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);}
+  .dl-red .dl-chip{animation:pulseDot 2s ease-in-out infinite;}
+  /* pipeline flow + donut */
+  .panel-wide{grid-column:span 2;}
+  @media (max-width:760px){.panel-wide{grid-column:auto;}}
+  .flow{display:flex;flex-direction:column;gap:8px;}
+  .flow-row{display:flex;align-items:center;gap:12px;}
+  .flow-l{width:104px;font-size:12px;color:var(--slate);font-weight:600;}
+  .flow-t{flex:1;}
+  .flow-b{height:26px;border-radius:8px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:12.5px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));transition:width .6s cubic-bezier(.2,.8,.2,1);}
+  .donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  .donut{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;}
+  .donut-in{width:84px;height:84px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--line);}
+  .donut-in b{font-size:21px;color:var(--ink);line-height:1.1;font-family:var(--disp);}
+  .donut-in span{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);}
+  .donut-leg{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink);}
+  .donut-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;}
+  /* empty states */
+  .empty::before{content:"";display:block;width:84px;height:84px;margin:0 auto 14px;opacity:.9;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84' fill='none'><circle cx='42' cy='42' r='40' fill='%23E4EFFE'/><path d='M27 54a9 9 0 0 1-1-17.9A13 13 0 0 1 51 33a9.5 9.5 0 0 1-1 21z' fill='white' stroke='%231D6FE8' stroke-width='2.5' stroke-linejoin='round'/><circle cx='58' cy='55' r='11' fill='%230FA3A3'/><path d='M53 55l3.5 3.5L63 51' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat;}
+  .no-deadlines{text-align:center;padding:14px 6px;color:var(--slate-light);}
+  /* sticky table head + slim scrollbars */
+  .table-wrap{overflow:auto;max-height:74vh;}
+  thead th{position:sticky;top:0;z-index:3;}
+  *{scrollbar-width:thin;scrollbar-color:#B7C6DD transparent;}
+  ::-webkit-scrollbar{width:9px;height:9px;}::-webkit-scrollbar-thumb{background:#B7C6DD;border-radius:9px;}::-webkit-scrollbar-track{background:transparent;}
+  /* motion */
+  @keyframes riseIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .panel{animation:riseIn .5s both;}
+  .panel-row .panel:nth-child(2){animation-delay:.06s}.panel-row .panel:nth-child(3){animation-delay:.12s}.panel-row .panel:nth-child(4){animation-delay:.18s}
+  .panel-row .panel:nth-child(n+5){animation-delay:.24s}
+  .topbar,.quarter-bar{animation:riseIn .45s both;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
+  /* login */
+  .login-head{display:flex;align-items:center;gap:12px;margin:-28px -30px 20px;padding:18px 22px;border-radius:16px 16px 0 0;color:#fff;background:linear-gradient(120deg,#0B2447,#123A7A 60%,#1D6FE8 130%);}
+  .login-head .lh-title{font-family:var(--disp);font-weight:700;font-size:19px;}
+  .login-head .lh-title span{color:#7FC0FF;}
+  .login-head .lh-sub{font-size:12px;opacity:.78;}
+  .login-modal h2{font-size:17px;margin-bottom:14px;}
+  .overlay{background:rgba(11,36,71,.55);backdrop-filter:blur(3px);}
+  /* ================= DARK THEME (optional, off by default) ================= */
+  html[data-theme="dark"]{
+    --ink:#E6EEFB;--slate:#9FB0CC;--slate-light:#7C8DAA;--paper:#0F1B33;--card:#13233F;--line:#243B5F;--gold-light:#17294A;
+    --glass-bg:rgba(19,35,63,.62);--glass-bg-strong:rgba(15,27,51,.84);--glass-border:rgba(120,160,220,.18);
+    --glass-shadow:0 8px 28px rgba(0,0,0,.35);
+    --green:#4CD3A0;--green-bg:rgba(22,160,106,.18);--red:#FF8A92;--red-bg:rgba(214,69,80,.18);
+    --amber:#F0B34A;--amber-bg:rgba(217,138,11,.18);--blue:#6FB0FF;--blue-bg:rgba(29,111,232,.22);
+    --orange-light:rgba(29,111,232,.22);--orange-dark:#6FB0FF;
+    color-scheme:dark;
+  }
+  html[data-theme="dark"] body{background:radial-gradient(900px 520px at 88% -8%,#12306A 0,transparent 60%),radial-gradient(700px 520px at -6% 24%,#0B3A44 0,transparent 55%),linear-gradient(#08142A,#0A1A33 50%,#08142A);background-attachment:fixed;}
+  html[data-theme="dark"] tbody tr:hover{background:rgba(29,111,232,.10);}
+  html[data-theme="dark"] .stat.accent .value{color:#fff;}
+  html[data-theme="dark"] .dchip.cloud{background:rgba(29,111,232,.22);color:#8EC1FF;}
+  html[data-theme="dark"] .dchip.ai{background:rgba(15,163,163,.22);color:#6FE0E0;}
+  html[data-theme="dark"] .dchip.sec{background:rgba(106,92,214,.25);color:#B7AEFF;}
+  html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{color:var(--ink);}
+  html[data-theme="dark"] .modal{background:rgba(15,27,51,.96);}
+  html[data-theme="dark"] *{scrollbar-color:#35507C transparent;}
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#35507C;}
 </style>
 
 <!-- ===================================================================
@@ -435,7 +519,8 @@
       </div>
     </div>
     <div class="who" id="whoWrap" style="position:relative;">
-      <button class="btn btn-ghost" id="activityBellBtn" style="position:relative;font-size:16px;" title="Recent activity">🔔<span id="activityBellBadge" class="activity-badge" style="display:none;"></span></button>
+      <button class="btn btn-ghost" id="themeBtn" title="Switch light / dark" style="padding:7px 10px;"></button>
+      <button class="btn btn-ghost" id="activityBellBtn" style="position:relative;font-size:16px;" title="Recent activity"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="activityBellBadge" class="activity-badge" style="display:none;"></span></button>
       <div id="activityPanel" class="activity-panel"></div>
       <div id="whoInner" style="display:flex;align-items:center;gap:10px;">
         <button class="btn btn-primary" id="loginBtn">Log in</button>
@@ -455,6 +540,14 @@
   <div class="stats" id="statsRow"></div>
 
   <div class="panel-row">
+    <div class="panel panel-wide">
+      <h3>Pipeline flow</h3>
+      <div id="pipelinePanel"></div>
+    </div>
+    <div class="panel">
+      <h3>Win / loss split</h3>
+      <div id="pipelineDonut"></div>
+    </div>
     <div class="panel">
       <h3>Owner Workload (in progress)</h3>
       <div id="workloadChart"></div>
@@ -468,7 +561,7 @@
       <div id="deadlinePanel"></div>
     </div>
     <div class="panel">
-      <h3>⚠ Stalled Deals</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg> Stalled Deals</h3>
       <div id="stalledPanel"></div>
     </div>
     <div class="panel">
@@ -484,7 +577,7 @@
       <div id="presentationChart"></div>
     </div>
     <div class="panel">
-      <h3>🏆 Team Leaderboard (by Won Value)</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 14v4M8 21h8"/></svg> Team Leaderboard (by Won Value)</h3>
       <div id="leaderboardPanel"></div>
     </div>
   </div>
@@ -780,7 +873,11 @@
 
 <!-- LOGIN MODAL -->
 <div class="overlay" id="loginOverlay">
-  <div class="modal" style="max-width:380px;">
+  <div class="modal login-modal" style="max-width:380px;">
+    <div class="login-head">
+      <div class="brand-chip"><img id="loginLogo" alt="ESDS logo" style="width:44px;height:auto;display:block;"/></div>
+      <div><div class="lh-title"><span>SWARAJ</span> Lakshya</div><div class="lh-sub">Presales opportunity &amp; KRA tracker</div></div>
+    </div>
     <h2>Log in</h2>
     <div class="form-grid" style="grid-template-columns:1fr;">
       <div class="field">
@@ -1408,6 +1505,7 @@ function requireLogin(){
   return false;
 }
 function openLoginModal(){
+  try{ const lg=document.getElementById('loginLogo'), bm=document.querySelector('.brand-mark'); if(lg && bm) lg.src = bm.src; }catch(e){}
   document.getElementById('login_name').innerHTML = '<option value="">Select your name</option>' + OWNERS.map(o=>`<option value="${o}">${o}</option>`).join('');
   document.getElementById('login_pin').value = '';
   document.getElementById('loginError').classList.remove('show');
@@ -1814,20 +1912,20 @@ function renderSidebar(){
   el.innerHTML = `
     <div class="sidebar-label">Overview</div>
     <button class="sidebar-item ${(!state.ownerFilter && !state.learningMode) ? 'active' : ''}" onclick="selectSidebarOwner(null)">
-      <span class="si-icon">📋</span><span>All Opportunities</span><span class="si-count">${qd.length}</span>
+      <span class="si-icon">${ico('list')}</span><span>All Opportunities</span><span class="si-count">${qd.length}</span>
     </button>
     <button class="sidebar-item ${state.learningMode ? 'active' : ''}" onclick="openLearningTab()">
-      <span class="si-icon">📚</span><span>Learning &amp; Training</span><span class="si-count">${learningList_().length}</span>
+      <span class="si-icon">${ico('book')}</span><span>Learning &amp; Training</span><span class="si-count">${learningList_().length}</span>
     </button>
     <div class="sidebar-label">Manager</div>
     <button class="sidebar-item ${(state.ownerFilter===MANAGER_NAME && !state.learningMode) ? 'active' : ''}" onclick="selectSidebarOwner('${MANAGER_NAME.replace(/'/g,"\\'")}')">
-      <span class="si-icon">👔</span><span>${escapeHtml(MANAGER_NAME)}</span><span class="si-count">${counts[MANAGER_NAME]||0}</span>
+      <span class="si-icon">${ico('briefcase')}</span><span>${escapeHtml(MANAGER_NAME)}</span><span class="si-count">${counts[MANAGER_NAME]||0}</span>
     </button>
     <div class="sidebar-label">Team</div>
     <div class="sidebar-team">
       ${teamMembers.map(o=>`
       <button class="sidebar-item ${(state.ownerFilter===o && !state.learningMode) ? 'active' : ''}" onclick="selectSidebarOwner('${o.replace(/'/g,"\\'")}')">
-        <span class="si-icon">👤</span><span>${escapeHtml(o)}</span><span class="si-count">${counts[o]}</span>
+        <span class="si-icon">${ico('user')}</span><span>${escapeHtml(o)}</span><span class="si-count">${counts[o]}</span>
       </button>`).join('')}
     </div>
   `;
@@ -1879,6 +1977,72 @@ function getFiltered(){
 }
 
 // ---------- render: stats / charts ----------
+const ICONS_ = {"list": "<path d=\"M8 6h13M8 12h13M8 18h13\"/><path d=\"M3 6h.01M3 12h.01M3 18h.01\"/>", "book": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 19V5\"/>", "briefcase": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8\"/><path d=\"M10 21a2 2 0 0 0 4 0\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "alert": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 20a7 7 0 0 1 14 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M16 14a5 5 0 0 1 6 5\"/>", "trophy": "<path d=\"M8 4h8v6a4 4 0 0 1-8 0z\"/><path d=\"M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 14v4M8 21h8\"/>", "download": "<path d=\"M12 4v11M7 11l5 5 5-5M4 20h16\"/>", "moon": "<path d=\"M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5\"/>", "cloud": "<path d=\"M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5z\"/>", "chip": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4\"/>", "shield": "<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/>"};
+function ico(n,cls){ return '<svg class="ico '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS_[n]||'')+'</svg>'; }
+
+// ---------- domain chips (Cloud / AI / Security) inferred from the deal text ----------
+function domainChips_(r){
+  const t = ((r.requirement||'')+' '+(r.client||'')+' '+(r.tags||'')+' '+(r.remarks||'')).toLowerCase();
+  const out = [];
+  if(/cloud|\bdc\b|\bdr\b|dc-dr|hosting|iaas|colocation|collocation|migration|\bvm\b|aws|gcc|backup|renewal/.test(t)) out.push(['cloud','Cloud','cloud']);
+  if(/\bai\b|gpu|\bml\b|llm|genai|h100|h200|l40|bodhi/.test(t)) out.push(['ai','AI / GPU','chip']);
+  if(/\bsoc\b|siem|security|cyber|dlp|\bmfa\b|vapt|firewall|\bwaf\b|ddos|audit|cert-in|dark ?web/.test(t)) out.push(['sec','Security','shield']);
+  return out.length ? '<div class="dchips">'+out.map(([c,l,i])=>'<span class="dchip '+c+'">'+ico(i)+l+'</span>').join('')+'</div>' : '';
+}
+
+// ---------- pipeline flow + win/loss donut ----------
+const FLOW_COLORS_ = {'Not Started':'#8A97AD','In Progress':'#1D6FE8','Submitted':'#6A5CD6','Won':'#16A06A','Lost':'#D64550','Declined/No-Bid':'#E58A93'};
+function renderPipelinePanel(){
+  const rows = getOwnerScopedData().filter(r=>!PRESENTATION_STATUSES.includes(r.status) && r.type!=='Presentation/Workshop');
+  const el = document.getElementById('pipelinePanel'), dn = document.getElementById('pipelineDonut');
+  if(!el || !dn) return;
+  const order = ['Not Started','In Progress','Submitted','Won','Lost','Declined/No-Bid'];
+  const counts = {}; order.forEach(k=>counts[k]=0);
+  rows.forEach(r=>{ const k = order.includes(r.status) ? r.status : 'Not Started'; counts[k]++; });
+  const max = Math.max(1, ...Object.values(counts));
+  if(!rows.length){ el.innerHTML = '<div class="no-deadlines">No opportunities in this view yet.</div>'; dn.innerHTML = '<div class="no-deadlines">Nothing to chart yet.</div>'; return; }
+  el.innerHTML = '<div class="flow">'+order.map(k=>`<div class="flow-row"><span class="flow-l">${k}</span><div class="flow-t"><div class="flow-b" style="--c:${FLOW_COLORS_[k]};width:${Math.max(counts[k]?8:0,counts[k]/max*100).toFixed(0)}%">${counts[k]||''}</div></div></div>`).join('')+'</div>';
+  const won = counts['Won'], lost = counts['Lost']+counts['Declined/No-Bid'], open = counts['Not Started']+counts['In Progress'], sub = counts['Submitted'];
+  const tot = won+lost+open+sub || 1;
+  const seg = [[won,'#16A06A'],[sub,'#6A5CD6'],[open,'#1D6FE8'],[lost,'#D64550']];
+  let acc=0; const stops = seg.map(([n,c])=>{ const a=acc/tot*100; acc+=n; return c+' '+a+'% '+(acc/tot*100)+'%'; }).join(',');
+  const closed = won+lost, rate = closed ? Math.round(won/closed*100) : 0;
+  dn.innerHTML = `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops})"><div class="donut-in"><b>${rate}%</b><span>win rate</span></div></div>
+    <div class="donut-leg"><div><i style="background:#16A06A"></i>Won ${won}</div><div><i style="background:#6A5CD6"></i>Submitted ${sub}</div><div><i style="background:#1D6FE8"></i>Open ${open}</div><div><i style="background:#D64550"></i>Lost / No-bid ${lost}</div></div></div>`;
+}
+
+// ---------- count-up on changed stat numbers ----------
+let lastStatText_ = {};
+function animateStats_(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#statsRow .stat .value').forEach((el,i)=>{
+    const txt = el.textContent;
+    if(lastStatText_[i] === txt) return;
+    lastStatText_[i] = txt;
+    const m = txt.match(/[\d,]*\.?\d+/); if(!m) return;
+    const target = parseFloat(m[0].replace(/,/g,'')); if(!isFinite(target) || target===0) return;
+    const dec = (m[0].split('.')[1]||'').length, pre = txt.slice(0,m.index), post = txt.slice(m.index+m[0].length);
+    const t0 = performance.now(), dur = 650;
+    (function step(now){
+      const p = Math.min(1,(now-t0)/dur), v = target*(1-Math.pow(1-p,3));
+      el.textContent = pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN')) + post;
+      if(p<1) requestAnimationFrame(step); else el.textContent = txt;
+    })(t0);
+  });
+}
+
+// ---------- light / dark ----------
+function applyTheme_(t){
+  document.documentElement.setAttribute('data-theme', t);
+  const b = document.getElementById('themeBtn');
+  if(b) b.innerHTML = ico(t==='dark' ? 'sun' : 'moon');
+}
+(function initTheme_(){
+  let t = 'light'; try{ t = localStorage.getItem('swaraj-theme') === 'dark' ? 'dark' : 'light'; }catch(e){}
+  const go = ()=>{ applyTheme_(t); const b = document.getElementById('themeBtn');
+    if(b) b.addEventListener('click', ()=>{ t = t==='dark' ? 'light' : 'dark'; applyTheme_(t); try{ localStorage.setItem('swaraj-theme', t); }catch(e){} }); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
 function render(){
   { const foSel = document.getElementById('filterOwner');
     if(foSel && foSel.value !== (state.ownerFilter || '')) foSel.value = state.ownerFilter || ''; }
@@ -1889,6 +2053,7 @@ function render(){
   renderFilterChips();
   renderBulkBar();
   renderStats();
+  renderPipelinePanel();
   renderWorkloadChart();
   renderSubmittedChart();
   renderDeadlinePanel();
@@ -1931,6 +2096,7 @@ function renderStats(){
       <div class="value">${s.value}</div>
       <div class="sub">${s.sub}</div>
     </div>`).join('');
+  animateStats_();
 }
 function renderWorkloadChart(){
   const active = getOwnerScopedData().filter(r=>r.status==='In Progress');
@@ -2200,10 +2366,9 @@ function renderDeadlinePanel(){
   const el = document.getElementById('deadlinePanel');
   if(!withDeadline.length){ el.innerHTML = '<div class="no-deadlines">No upcoming pre-bid or submission dates on active deals.</div>'; return; }
   el.innerHTML = withDeadline.map(({rec,days})=>{
-    const tag = days<=3 ? '<span class="urgent-tag urgent-red">'+(days===0?'Today':days+'d')+'</span>'
-              : days<=7 ? '<span class="urgent-tag urgent-amber">'+days+'d</span>'
-              : '<span class="days">'+days+'d</span>';
-    return `<div class="deadline-item"><span class="dl-client">${escapeHtml(rec.client)}</span>${tag}</div>`;
+    const cls = days<=3 ? 'dl-red' : days<=7 ? 'dl-amber' : 'dl-blue';
+    const lab = days===0 ? 'Today' : days===1 ? '1 day' : days+' days';
+    return `<div class="dl-card ${cls}"><div class="dl-main"><span class="dl-client">${escapeHtml(rec.client)}</span><span class="dl-req">${escapeHtml(rec.requirement||rec.sa1||'')}</span></div><span class="dl-chip">${lab}</span></div>`;
   }).join('');
 }
 
@@ -2273,16 +2438,16 @@ function renderTable(){
     return `
     <tr class="${urgencyClass}">
       <td><input type="checkbox" class="row-select-checkbox" data-id="${r.id}" ${selectedIds.has(r.id) ? 'checked' : ''} onchange="toggleRowSelect_('${r.id}', this.checked)"/></td>
-      <td class="td-client"><a href="#" class="client-link" onclick="editRow('${r.id}');return false;" title="${editable ? 'Click to open and edit' : 'Only ' + escapeHtml(r.sa1||'the assigned owner') + ' or ' + escapeHtml(MANAGER_NAME) + ' can edit this'}">${escapeHtml(r.client)}</a>${editable ? '' : ' <span title="Read-only for you">🔒</span>'}<div class="sub">${escapeHtml(r.requirement||'')}${r.potId ? ' · <span class="pot">'+escapeHtml(r.potId)+'</span>' : ''}</div><div class="meta"><span class="type-tag">${escapeHtml(r.type||'—')}</span> <span class="type-tag">· ${escapeHtml(r.sector||'—')}</span></div>${partnersText_(r,true) ? `<div class="sub" style="margin-top:3px;" title="Partners and the TCV quoted to each">🤝 ${escapeHtml(partnersText_(r,true))}</div>` : ''}${tags.length ? `<div style="margin-top:4px;">${tags.map(t=>{const s=tagStyle_(t);return `<span style="font-size:9.5px;font-weight:700;background:${s.bg};color:${s.fg};padding:2px 7px;border-radius:20px;margin-right:4px;">${escapeHtml(t)}</span>`;}).join('')}</div>` : ''}</td>
+      <td class="td-client"><a href="#" class="client-link" onclick="editRow('${r.id}');return false;" title="${editable ? 'Click to open and edit' : 'Only ' + escapeHtml(r.sa1||'the assigned owner') + ' or ' + escapeHtml(MANAGER_NAME) + ' can edit this'}">${escapeHtml(r.client)}</a>${editable ? '' : ' <span title="Read-only for you">'+ico('lock')+'</span>'}<div class="sub">${escapeHtml(r.requirement||'')}${r.potId ? ' · <span class="pot">'+escapeHtml(r.potId)+'</span>' : ''}</div><div class="meta"><span class="type-tag">${escapeHtml(r.type||'—')}</span> <span class="type-tag">· ${escapeHtml(r.sector||'—')}</span></div>${domainChips_(r)}${partnersText_(r,true) ? `<div class="sub" style="margin-top:3px;" title="Partners and the TCV quoted to each">${ico('users')} ${escapeHtml(partnersText_(r,true))}</div>` : ''}${tags.length ? `<div style="margin-top:4px;">${tags.map(t=>{const s=tagStyle_(t);return `<span style="font-size:9.5px;font-weight:700;background:${s.bg};color:${s.fg};padding:2px 7px;border-radius:20px;margin-right:4px;">${escapeHtml(t)}</span>`;}).join('')}</div>` : ''}</td>
       <td class="owners">${escapeHtml(r.sa1||'—')}${r.sa2 ? '<div class="sa2">+ '+escapeHtml(r.sa2)+'</div>' : ''}${r.supportPartner ? '<div class="sa2">Support: '+escapeHtml(r.supportPartner)+'</div>' : ''}</td>
-      <td><span class="badge ${statusClass(r.status||'Not Started')}">${escapeHtml(r.status||'Not Started')}</span>${stalled ? `<div class="stalled-tag" title="${escapeHtml(stalled.reason)}">⚠ Stalled</div>` : ''}</td>
+      <td><span class="badge ${statusClass(r.status||'Not Started')}">${escapeHtml(r.status||'Not Started')}</span>${stalled ? `<div class="stalled-tag" title="${escapeHtml(stalled.reason)}">${ico('alert')} Stalled</div>` : ''}</td>
       <td><div class="money">${fmtMoney(primaryValue)}</div>${r.acv ? `<div class="sub" title="Annual contract value">ACV ${fmtMoney(r.acv)}</div>` : ''}${(r.status==='Won' && r.tcv && r.wonValue!=null && r.wonValue!=='' && Number(r.wonValue)!==Number(r.tcv)) ? `<div class="sub">TCV ${fmtMoney(r.tcv)}</div>` : ''}</td>
       <td><div class="days">${fmtDate(parseDateFlexible(r.submissionDate))}</div>${dOpen !== null ? `<div class="sub">${escapeHtml(daysLabel_(r, dOpen))}</div>` : ''}</td>
       <td class="remarks-cell">${escapeHtml(r.remarks||'')}${r.updatedBy ? `<div class="updated-cell">${escapeHtml(r.updatedBy)} · ${timeAgo(r.updatedAt)}</div>` : ''}</td>
       <td>
         <div class="row-actions">
-          ${(r.poFileUrl && editable) ? `<a href="${r.poFileUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;padding:4px 10px;font-size:11px;white-space:nowrap;" title="${escapeHtml(r.poFileName||'PO document')}">⬇ PO</a>` : ''}
-          ${editable ? `<button class="icon-btn" onclick="deleteRow('${r.id}')" title="Delete">✕</button>` : ''}
+          ${(r.poFileUrl && editable) ? `<a href="${r.poFileUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;padding:4px 10px;font-size:11px;white-space:nowrap;" title="${escapeHtml(r.poFileName||'PO document')}">${ico('download')} PO</a>` : ''}
+          ${editable ? `<button class="icon-btn" onclick="deleteRow('${r.id}')" title="Delete">${ico('x')}</button>` : ''}
         </div>
       </td>
     </tr>`;
@@ -2303,9 +2468,9 @@ function renderBoard(){
         const editable = canEditRecord(r);
         return `
         <div class="board-card" draggable="${editable}" ondragstart="onCardDragStart(event,'${r.id}')" ondragend="onCardDragEnd(this)" onclick="editRow('${r.id}')" style="${editable ? '' : 'cursor:default;'}">
-          <div class="bc-client">${escapeHtml(r.client)}${stalled ? `<span class="stalled-tag" style="margin-left:6px;" title="${escapeHtml(stalled.reason)}">⚠ Stalled</span>` : ''}${!editable ? `<span style="margin-left:6px;" title="Only ${escapeHtml(r.sa1||'the assigned owner')} or ${escapeHtml(MANAGER_NAME)} can edit this">🔒</span>` : ''}</div>
+          <div class="bc-client">${escapeHtml(r.client)}${stalled ? `<span class="stalled-tag" style="margin-left:6px;" title="${escapeHtml(stalled.reason)}">${ico('alert')} Stalled</span>` : ''}${!editable ? `<span style="margin-left:6px;" title="Only ${escapeHtml(r.sa1||'the assigned owner')} or ${escapeHtml(MANAGER_NAME)} can edit this">🔒</span>` : ''}</div>
           <div class="bc-req">${escapeHtml(r.requirement||'')}</div>
-          ${partnersText_(r,true) ? `<div class="bc-req" title="Partners and the TCV quoted to each">🤝 ${escapeHtml(partnersText_(r,true))}</div>` : ''}
+          ${partnersText_(r,true) ? `<div class="bc-req" title="Partners and the TCV quoted to each">${ico('users')} ${escapeHtml(partnersText_(r,true))}</div>` : ''}
           <div class="bc-meta"><span class="bc-owner">${escapeHtml(r.sa1||'Unassigned')}</span><span>${escapeHtml(r.type||'')}</span></div>
           <div class="bc-value">${fmtMoney(r.status==='Won' ? (r.wonValue ?? r.estValue) : r.estValue)}</div>
           ${(r.poFileUrl && canEditRecord(r)) ? `<a href="${r.poFileUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="btn btn-primary" style="display:inline-block;margin-top:6px;text-decoration:none;padding:5px 11px;font-size:11px;" title="${escapeHtml(r.poFileName||'PO document')}">⬇ Download PO</a>` : ''}
@@ -2395,7 +2560,7 @@ function partnerRowHtml_(p){
     <input class="pt-name" type="text" list="partnerNameList" placeholder="Partner name" maxlength="80" value="${escapeHtml(p.name||'')}"/>
     <input class="pt-amt" type="number" min="0" placeholder="TCV quoted (INR)" title="Total contract value quoted to this partner for the whole contract period" value="${p.amount ?? ''}"/>
     <span class="pt-acv"></span>
-    <button type="button" class="icon-btn pt-del" title="Remove this partner">✕</button>
+    <button type="button" class="icon-btn pt-del" title="Remove this partner">${ico('x')}</button>
   </div>`;
 }
 function renderPartnersEditor_(list){
@@ -3382,7 +3547,7 @@ function renderLearning(){
       <td><span class="type-tag">${escapeHtml(t.mode)}</span></td>
       <td class="updated-cell">${escapeHtml(t.addedBy||'')}</td>
       <td><div class="row-actions">${canEditLearning_(t)
-        ? `<button class="icon-btn" onclick="openLearningModal('${escapeHtml(t.id)}')" title="Edit">✎</button><button class="icon-btn" onclick="deleteLearning_('${escapeHtml(t.id)}')" title="Delete">✕</button>`
+        ? `<button class="icon-btn" onclick="openLearningModal('${escapeHtml(t.id)}')" title="Edit">✎</button><button class="icon-btn" onclick="deleteLearning_('${escapeHtml(t.id)}')" title="Delete">${ico('x')}</button>`
         : `<span class="icon-btn" style="cursor:default;" title="Only ${escapeHtml(t.addedBy||'the person who added it')} or ${escapeHtml(MANAGER_NAME)} can change this">🔒</span>`}</div></td>
     </tr>`).join('');
 }
